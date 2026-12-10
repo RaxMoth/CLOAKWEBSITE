@@ -37,20 +37,37 @@ export const ServiceList: React.FC<{
                     <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_auto]">
                         <div className="min-w-0">
                             <h3 className="truncate text-xl">
-                                <Link
-                                    to={linkTo(service.serviceId)}
-                                    className="inline-flex items-center gap-2 text-ink transition hover:text-leaf"
-                                >
-                                    {service.name}
-                                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                </Link>
+                                {service.archived ? (
+                                    // A deleted service has no page of its own:
+                                    // the backend answers 404 for it.
+                                    <span className="text-ink">{service.name}</span>
+                                ) : (
+                                    <Link
+                                        to={linkTo(service.serviceId)}
+                                        className="inline-flex items-center gap-2 text-ink transition hover:text-leaf"
+                                    >
+                                        {service.name}
+                                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                    </Link>
+                                )}
                             </h3>
-                            <OccupancyMeter
-                                occupied={service.occupied}
-                                total={service.totalSlots}
-                                label={`${service.name}: slots occupied now`}
-                                className="mt-3"
-                            />
+                            {service.archived ? (
+                                <p className="mt-3 text-sm text-ink-soft">
+                                    Deleted. Its past tickets still count.
+                                </p>
+                            ) : (
+                                <OccupancyMeter
+                                    occupied={service.occupied}
+                                    total={service.totalSlots}
+                                    unlimited={service.unlimited}
+                                    label={
+                                        service.unlimited
+                                            ? `${service.name}: items checked in now`
+                                            : `${service.name}: slots occupied now`
+                                    }
+                                    className="mt-3"
+                                />
+                            )}
                         </div>
                         <dl className="grid grid-cols-3 gap-4 text-sm">
                             <div>

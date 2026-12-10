@@ -17,7 +17,7 @@ import { RecentList, ServiceList } from "../components/Lists";
 import { OccupancyMeter, StatTile } from "../components/Tiles";
 import { formatCount, formatDuration } from "../format";
 import { useSession } from "../session";
-import { ServiceStats, Stats, TicketCounts } from "../types";
+import { ServiceStats, SlotUse, slotUse, Stats, TicketCounts } from "../types";
 import { useStats } from "../useStats";
 
 const SignOutButton: React.FC = () => {
@@ -35,29 +35,37 @@ const SignOutButton: React.FC = () => {
 };
 
 /** The headline numbers: slots right now, tickets in the period. */
+/** Nothing in view has a fixed size: an unlimited service, or only such. */
+const onlyUnlimited = (slots: SlotUse): boolean =>
+    slots.hasUnlimited && slots.total === 0;
+
 const Tiles: React.FC<{
     counts: TicketCounts;
+    /** The slots behind the meter; differs from counts with unlimited services. */
+    slots: SlotUse;
     period: Period;
     meterLabel: string;
-}> = ({ counts, period, meterLabel }) => (
+}> = ({ counts, slots, period, meterLabel }) => (
     <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-6">
         <StatTile
             hero
-            label="Occupied now"
+            label={onlyUnlimited(slots) ? "Checked in now" : "Occupied now"}
             value={formatCount(counts.occupied)}
             className="col-span-2"
         >
             <OccupancyMeter
-                occupied={counts.occupied}
-                total={counts.totalSlots}
+                occupied={onlyUnlimited(slots) ? counts.occupied : slots.occupied}
+                total={slots.total}
+                unlimited={onlyUnlimited(slots)}
+                alsoInUnlimited={slots.inUnlimited}
                 label={meterLabel}
                 className="mt-4"
             />
         </StatTile>
         <StatTile
             label="Free now"
-            value={formatCount(counts.free)}
-            hint="slots"
+            value={onlyUnlimited(slots) ? "Unlimited" : formatCount(counts.free)}
+            hint={onlyUnlimited(slots) ? "no slot limit" : "slots"}
         />
         <StatTile
             label="Tickets issued"
@@ -203,6 +211,11 @@ const StatsPage: React.FC = () => {
                     >
                         <Tiles
                             counts={counts}
+                            slots={slotUse(
+                                serviceId && picked?.service
+                                    ? [picked.service]
+                                    : stats.services,
+                            )}
                             period={period}
                             meterLabel={
                                 serviceId

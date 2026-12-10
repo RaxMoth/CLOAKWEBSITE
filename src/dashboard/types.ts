@@ -39,7 +39,40 @@ export interface StatsTotals extends TicketCounts {
 export interface ServiceStats extends TicketCounts {
     serviceId: string;
     name: string;
+    /** No fixed number of slots: `totalSlots` and `free` are 0. */
+    unlimited: boolean;
+    /** Deleted in the app. Kept here for its past tickets only. */
+    archived: boolean;
 }
+
+/**
+ * How full the fixed-size services are, and what the unlimited ones hold.
+ * The backend's `totals.occupied` counts both, but `totals.totalSlots` only
+ * the fixed-size ones, so the two must not be compared directly.
+ */
+export interface SlotUse {
+    /** Occupied slots of the fixed-size services. */
+    occupied: number;
+    /** Slots of the fixed-size services. */
+    total: number;
+    /** Items held by unlimited services. */
+    inUnlimited: number;
+    /** There is at least one unlimited service that is not archived. */
+    hasUnlimited: boolean;
+}
+
+export const slotUse = (services: ServiceStats[]): SlotUse => {
+    const open = services.filter((service) => !service.archived);
+    const fixed = open.filter((service) => !service.unlimited);
+    const unlimited = open.filter((service) => service.unlimited);
+    const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+    return {
+        occupied: sum(fixed.map((service) => service.occupied)),
+        total: sum(fixed.map((service) => service.totalSlots)),
+        inUnlimited: sum(unlimited.map((service) => service.occupied)),
+        hasUnlimited: unlimited.length > 0,
+    };
+};
 
 export interface DayStats {
     /** "YYYY-MM-DD" in the requested timezone. */
@@ -124,6 +157,9 @@ export const parseStats = (body: unknown): Stats => {
         ...parseCounts(service),
         serviceId: str(service.service_id, str(service.id)),
         name: str(service.name, "Unnamed service"),
+        // Both are missing from a backend older than December 2026.
+        unlimited: service.unlimited === true,
+        archived: service.archived === true,
     }));
 
     return {

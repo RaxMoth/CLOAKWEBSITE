@@ -3,7 +3,10 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { formatDuration, formatShare } from "../dashboard/format";
 import { buildSampleStats } from "../dashboard/sampleStats";
-import { parseStats } from "../dashboard/types";
+import { parseStats, slotUse } from "../dashboard/types";
+import { OccupancyMeter } from "../dashboard/components/Tiles";
+import { ServiceList } from "../dashboard/components/Lists";
+import { MemoryRouter } from "react-router-dom";
 
 /**
  * The venue dashboard exists only when VITE_DASHBOARD=local. The flag is read
@@ -386,6 +389,56 @@ describe("reading the statistics response", () => {
         expect(stats.totals.totalSlots).toBe(0);
         expect(stats.services).toEqual([]);
         expect(stats.days).toEqual([]);
+    });
+});
+
+describe("unlimited and deleted services", () => {
+    const counts = { tickets_issued: 0, tickets_released: 0, avg_hold_seconds: null };
+    const body = {
+        totals: { services: 2, total_slots: 20, occupied: 45, free: 15, tickets_active: 45 },
+        services: [
+            { service_id: "a", name: "Coat check", total_slots: 20, occupied: 5, free: 15, unlimited: false, archived: false, ...counts },
+            { service_id: "b", name: "Festival", total_slots: 0, occupied: 40, free: 0, unlimited: true, archived: false, ...counts },
+            { service_id: "c", name: "Old bar", total_slots: 10, occupied: 0, free: 10, unlimited: false, archived: true, ...counts },
+        ],
+    };
+
+    it("compares occupied slots only with the slots that exist", () => {
+        const stats = parseStats(body);
+        // 45 items in 20 slots would read as "full"; 5 of the 20 are slots.
+        expect(slotUse(stats.services)).toEqual({
+            occupied: 5,
+            total: 20,
+            inUnlimited: 40,
+            hasUnlimited: true,
+        });
+    });
+
+    it("treats a response without the new fields as fixed-size and present", () => {
+        const stats = parseStats({ services: [{ service_id: "a", total_slots: 3, occupied: 1 }] });
+        expect(stats.services[0].unlimited).toBe(false);
+        expect(stats.services[0].archived).toBe(false);
+    });
+
+    it("words an unlimited service without a bar or a percentage", () => {
+        render(<OccupancyMeter occupied={40} total={0} unlimited label="Festival: items checked in now" />);
+        expect(screen.getByText(/40 checked in\. Unlimited/)).toBeInTheDocument();
+        expect(screen.queryByRole("meter")).not.toBeInTheDocument();
+        expect(screen.queryByText(/%/)).not.toBeInTheDocument();
+    });
+
+    it("lists a deleted service without a link and an unlimited one without slots", () => {
+        const stats = parseStats(body);
+        render(
+            <MemoryRouter>
+                <ServiceList services={stats.services} periodLabel="14 days" linkTo={(id) => `/s/${id}`} />
+            </MemoryRouter>,
+        );
+        expect(screen.getByRole("link", { name: /Coat check/ })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: /Festival/ })).toBeInTheDocument();
+        expect(screen.queryByRole("link", { name: /Old bar/ })).not.toBeInTheDocument();
+        expect(screen.getByText(/Deleted\. Its past tickets still count/)).toBeInTheDocument();
+        expect(screen.queryByText(/of 0 slots/)).not.toBeInTheDocument();
     });
 });
 

@@ -72,6 +72,8 @@ export const buildSampleStats = (
         return {
             service_id: service.id,
             name: service.name,
+            unlimited: false,
+            archived: false,
             total_slots: service.slots,
             occupied: service.active,
             free: service.slots - service.active,

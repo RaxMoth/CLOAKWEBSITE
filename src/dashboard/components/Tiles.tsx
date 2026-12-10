@@ -54,8 +54,27 @@ export const OccupancyMeter: React.FC<{
     total: number;
     /** What is being measured, for screen readers. */
     label: string;
+    /** A service without a fixed number of slots: no bar, no percentage. */
+    unlimited?: boolean;
+    /** Items held by unlimited services, said next to the bar. */
+    alsoInUnlimited?: number;
     className?: string;
-}> = ({ occupied, total, label, className = "" }) => {
+}> = ({
+    occupied,
+    total,
+    label,
+    unlimited = false,
+    alsoInUnlimited = 0,
+    className = "",
+}) => {
+    if (unlimited) {
+        return (
+            <p className={`text-sm text-ink-soft ${className}`} aria-label={label}>
+                {formatCount(occupied)} checked in. Unlimited: this service
+                has no fixed number of slots.
+            </p>
+        );
+    }
     const level = levelOf(occupied, total);
     const style = levelStyles[level];
     const share = total > 0 ? Math.min(occupied / total, 1) : 0;
@@ -80,6 +99,12 @@ export const OccupancyMeter: React.FC<{
                     {formatCount(occupied)} of {formatCount(total)} slots,{" "}
                     {formatShare(occupied, total)}
                 </span>
+                {alsoInUnlimited > 0 && (
+                    <span>
+                        plus {formatCount(alsoInUnlimited)} in services
+                        without a slot limit
+                    </span>
+                )}
                 {level === "almost-full" && (
                     <span className="inline-flex items-center gap-1 font-extrabold text-apricot-ink">
                         <AlertTriangle className="h-4 w-4" aria-hidden="true" />

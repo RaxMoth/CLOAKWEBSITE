@@ -7,7 +7,7 @@ import { ApiError, API_BASE_URL } from "../api";
 import { useSession } from "../session";
 
 const inputClass =
-    "w-full rounded-field border-[1.5px] border-line bg-surface py-3.5 pl-12 pr-4 text-ink placeholder:text-ink-faint focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/30";
+    "w-full rounded-field border-[1.5px] border-line bg-surface py-3.5 pl-12 pr-4 text-ink placeholder:text-ink-faint focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/30";
 
 const explain = (error: unknown): string => {
     if (error instanceof ApiError) {
@@ -32,7 +32,7 @@ const LoginPage: React.FC = () => {
     const passwordId = useId();
 
     useEffect(() => {
-        document.title = "Venue sign-in | CLOAK dashboard";
+        document.title = "Venue sign-in | tickit dashboard";
     }, []);
 
     if (session) return <Navigate to={DASHBOARD_PATHS.overview} replace />;
@@ -61,7 +61,7 @@ const LoginPage: React.FC = () => {
                 {notice && !error && (
                     <p
                         role="status"
-                        className="mb-6 rounded-card bg-apricot-light p-4 font-semibold text-apricot-ink"
+                        className="mb-6 rounded-card bg-amber-light p-4 font-semibold text-amber-ink"
                     >
                         {notice}
                     </p>
@@ -71,7 +71,7 @@ const LoginPage: React.FC = () => {
                     <div className="mb-5">
                         <label
                             htmlFor={emailId}
-                            className="mb-2 ml-1.5 block text-sm font-extrabold text-forest"
+                            className="mb-2 ml-1.5 block text-sm font-extrabold text-navy"
                         >
                             Email
                         </label>
@@ -96,7 +96,7 @@ const LoginPage: React.FC = () => {
                     <div className="mb-6">
                         <label
                             htmlFor={passwordId}
-                            className="mb-2 ml-1.5 block text-sm font-extrabold text-forest"
+                            className="mb-2 ml-1.5 block text-sm font-extrabold text-navy"
                         >
                             Password
                         </label>
@@ -137,10 +137,10 @@ const LoginPage: React.FC = () => {
                     </button>
                 </form>
 
-                <p className="mt-6 flex items-start gap-3 rounded-card bg-mint p-4 text-sm text-ink">
-                    <Laptop className="mt-0.5 h-5 w-5 shrink-0 text-forest" aria-hidden="true" />
+                <p className="mt-6 flex items-start gap-3 rounded-card bg-teal-light p-4 text-sm text-ink">
+                    <Laptop className="mt-0.5 h-5 w-5 shrink-0 text-navy" aria-hidden="true" />
                     <span>
-                        Local mode. This dashboard signs in to the CLOAK backend
+                        Local mode. This dashboard signs in to the tickit backend
                         on this computer at{" "}
                         <code className="font-mono">{API_BASE_URL}</code> and is
                         not part of the public website. To try it with the

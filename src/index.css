@@ -20,31 +20,32 @@
     }
 
     ::selection {
-        @apply bg-mint text-forest;
+        @apply bg-teal-light text-navy-deep;
     }
 
     :focus-visible {
-        @apply outline outline-2 outline-offset-2 outline-leaf;
+        @apply outline outline-2 outline-offset-2 outline-navy;
     }
 }
 
 @layer components {
     /* Pill buttons, as in the app */
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 rounded-full bg-leaf px-7 py-4 text-center text-base font-extrabold text-on-leaf transition hover:bg-forest;
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-navy px-7 py-4 text-center text-base font-extrabold text-cream transition hover:bg-navy-deep;
     }
 
     .btn-outline {
-        @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-sage bg-surface px-7 py-[14px] text-center text-base font-extrabold text-leaf transition hover:bg-mint;
+        @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-navy bg-surface px-7 py-[14px] text-center text-base font-extrabold text-navy transition hover:bg-teal-light;
     }
 
-    /* The same two buttons for use on the green header */
-    .btn-on-leaf {
-        @apply inline-flex items-center justify-center gap-2 rounded-full bg-on-leaf px-7 py-4 text-center text-base font-extrabold text-forest transition hover:bg-mint;
+    /* The same two buttons for use on the navy header: the filled one is
+       the teal accent with navy text (6.5:1) */
+    .btn-on-navy {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal px-7 py-4 text-center text-base font-extrabold text-navy-deep transition hover:bg-teal-light;
     }
 
-    .btn-ghost-on-leaf {
-        @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-on-leaf/60 px-7 py-[14px] text-center text-base font-extrabold text-on-leaf transition hover:bg-white/15;
+    .btn-ghost-on-navy {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-cream/60 px-7 py-[14px] text-center text-base font-extrabold text-cream transition hover:bg-white/15;
     }
 
     /* Warm white card with a large radius and a soft shadow */
@@ -64,6 +65,6 @@
 
     /* Inline text link */
     .link {
-        @apply font-extrabold text-leaf underline decoration-sage decoration-2 underline-offset-4 transition hover:text-forest;
+        @apply font-extrabold text-navy underline decoration-teal decoration-2 underline-offset-4 transition hover:text-navy-deep;
     }
 }

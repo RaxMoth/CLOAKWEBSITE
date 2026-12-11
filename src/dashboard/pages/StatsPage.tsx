@@ -26,7 +26,7 @@ const SignOutButton: React.FC = () => {
         <button
             type="button"
             onClick={() => signOut()}
-            className="btn-ghost-on-leaf !px-5 !py-2 text-sm"
+            className="btn-ghost-on-navy !px-5 !py-2 text-sm"
         >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Sign out
@@ -130,7 +130,7 @@ const StatsPage: React.FC = () => {
     const title = serviceId ? (picked?.service?.name ?? "Service") : "Dashboard";
 
     useEffect(() => {
-        document.title = `${title} | CLOAK dashboard`;
+        document.title = `${title} | tickit dashboard`;
     }, [title]);
 
     const counts: TicketCounts | null = !stats
@@ -151,7 +151,7 @@ const StatsPage: React.FC = () => {
                     serviceId ? (
                         <Link
                             to={withPeriod(DASHBOARD_PATHS.overview)}
-                            className="inline-flex items-center gap-2 font-extrabold text-on-leaf underline-offset-4 hover:underline focus-visible:outline-on-leaf"
+                            className="inline-flex items-center gap-2 font-extrabold text-cream underline-offset-4 hover:underline focus-visible:outline-cream"
                         >
                             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                             All services

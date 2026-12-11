@@ -1,5 +1,5 @@
 /**
- * SEO Configuration for the CLOAK website
+ * SEO Configuration for the tickit website
  */
 
 import { MetaTags } from "../types";
@@ -13,31 +13,40 @@ export const SITE_CONFIG = {
 /** Page metadata, keyed by route path. */
 export const PAGE_META: Record<string, MetaTags> = {
     "/": {
-        title: "CLOAK | Digital Ticketing System",
+        title: "tickit | Digital claim tickets",
         description:
-            "Slot-based QR ticketing for venues. Every coat, bag or locker gets a numbered slot and a signed QR ticket. In development.",
-        keywords: ["QR tickets", "cloakroom", "coat check", "venues", "slots"],
+            "Digital claim tickets instead of paper slips, for wardrobes, tailors, dry cleaners, repair shops and luggage rooms. Staff issue a signed QR ticket and scan it to hand the item back. In testing.",
+        keywords: [
+            "claim ticket",
+            "QR tickets",
+            "wardrobe",
+            "coat check",
+            "tailor",
+            "dry cleaning",
+            "repair",
+            "luggage storage",
+        ],
         ogType: "website",
     },
     "/about": {
-        title: "How it works | CLOAK",
+        title: "How it works | tickit",
         description:
-            "How CLOAK issues, verifies and releases slot-based QR tickets, step by step for venues and guests.",
-        keywords: ["how it works", "QR ticket", "cloakroom ticket", "scan"],
+            "How tickit issues, scans and releases signed QR claim tickets, step by step for a business and its staff.",
+        keywords: ["how it works", "QR ticket", "claim ticket", "scan"],
         ogType: "website",
     },
     "/features": {
-        title: "Features | CLOAK",
+        title: "Features | tickit",
         description:
-            "What is inside CLOAK: HMAC-signed QR codes, role-based sign-in, row-level slot locking and a Flutter app.",
+            "What is inside tickit: HMAC-signed QR codes, staff accounts with their own rights, row-level slot locking and a Flutter app.",
         keywords: ["HMAC", "JWT", "PostgreSQL", "Go", "Flutter"],
         ogType: "website",
     },
     "/status": {
-        title: "Project status | CLOAK",
+        title: "Project status | tickit",
         description:
-            "What works in CLOAK today, what is half built and what is not available yet.",
-        keywords: ["status", "roadmap", "in development"],
+            "What works in tickit today, what is being built and what is not available yet.",
+        keywords: ["status", "roadmap", "in testing"],
         ogType: "website",
     },
 };

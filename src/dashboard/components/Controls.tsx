@@ -28,7 +28,7 @@ export const PeriodFilter: React.FC<{
                         onChange={() => onChange(period)}
                         className="peer sr-only"
                     />
-                    <span className="block rounded-full border-2 border-line bg-surface px-4 py-2 text-sm font-extrabold text-leaf transition hover:bg-mint peer-checked:border-leaf peer-checked:bg-leaf peer-checked:text-on-leaf peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf">
+                    <span className="block rounded-full border-2 border-line bg-surface px-4 py-2 text-sm font-extrabold text-navy transition hover:bg-teal-light peer-checked:border-navy peer-checked:bg-navy peer-checked:text-cream peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy">
                         Last {period} days
                     </span>
                 </label>
@@ -38,7 +38,7 @@ export const PeriodFilter: React.FC<{
             type="button"
             onClick={onReload}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-extrabold text-leaf transition hover:bg-mint disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-extrabold text-navy transition hover:bg-teal-light disabled:opacity-60"
         >
             <RefreshCw
                 className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -51,7 +51,7 @@ export const PeriodFilter: React.FC<{
 
 /** Shown whenever the numbers on screen are the built-in sample ones. */
 export const SampleBanner: React.FC = () => (
-    <p className="flex items-start gap-3 rounded-card bg-apricot-light p-4 font-semibold text-apricot-ink">
+    <p className="flex items-start gap-3 rounded-card bg-amber-light p-4 font-semibold text-amber-ink">
         <FlaskConical className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
         <span>
             Sample numbers. This page is running with{" "}
@@ -75,7 +75,7 @@ export const LoadError: React.FC<{ error: Error; onRetry: () => void }> = ({
         detail = `${API_BASE_URL} answered 404 for GET /api/v1/stats. Update the backend to a version with that endpoint, or run "npm run dashboard:sample" to see the dashboard with sample numbers.`;
     } else if (error instanceof ApiError && error.kind === "unreachable") {
         title = "The backend is not answering";
-        detail = `Nothing answered at ${API_BASE_URL}. Start the CLOAK backend on this computer and try again.`;
+        detail = `Nothing answered at ${API_BASE_URL}. Start the tickit backend on this computer and try again.`;
     }
     return (
         <div role="alert" className="card p-6 sm:p-8">

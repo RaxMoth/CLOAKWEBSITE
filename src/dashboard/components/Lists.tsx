@@ -44,7 +44,7 @@ export const ServiceList: React.FC<{
                                 ) : (
                                     <Link
                                         to={linkTo(service.serviceId)}
-                                        className="inline-flex items-center gap-2 text-ink transition hover:text-leaf"
+                                        className="inline-flex items-center gap-2 text-ink transition hover:text-navy"
                                     >
                                         {service.name}
                                         <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -119,7 +119,7 @@ export const RecentList: React.FC<{
                 >
                     <IconBlob
                         icon={event.event === "issued" ? Ticket : PackageCheck}
-                        tone={event.event === "issued" ? "mint" : "sand"}
+                        tone={event.event === "issued" ? "teal" : "sand"}
                         size="sm"
                     />
                     <div className="min-w-0 flex-1">

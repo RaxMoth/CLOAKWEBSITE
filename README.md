@@ -1,17 +1,17 @@
-# CLOAK Website (CLOAKWEBSITE)
+# tickit Website (CLOAKWEBSITE)
 
-The public website for CLOAK, a slot-based QR ticketing system for venues. It describes what the mobile app (CLOAKMobile) and backend (CLOAKBE) do today. Built with React, TypeScript, and Vite.
+The public website for tickit (formerly CLOAK): digital claim tickets that replace paper slips at wardrobes, tailors, dry cleaners, repair shops and luggage rooms. The repositories and the npm package keep their old names. It describes what the mobile app (CLOAKMobile) and backend (CLOAKBE) do today. Built with React, TypeScript, and Vite.
 
 ## 🎯 Overview
 
 CLOAKWEBSITE is a static, responsive information site with four pages:
 
-- **Home** (`/`) - What CLOAK is, real app screenshots, and what it does today
-- **How it works** (`/about`) - The flow for venues and guests, step by step
+- **Home** (`/`) - What tickit is, app screenshots, and what it does today
+- **How it works** (`/about`) - The flow for a business and its staff, step by step
 - **Features** (`/features`) - Technical detail: signed QR codes, roles, slot locking, architecture
 - **Status** (`/status`) - What works, what is half built, and what is not available yet
 
-The site makes no API calls and has no sign-up, portal or pricing: CLOAK is in development and not publicly released.
+The site makes no API calls and has no sign-up, portal or pricing: tickit is in testing and not publicly released.
 
 ### Keeping the site in step with the app
 
@@ -19,7 +19,7 @@ The site only states what the current build does. When the app or backend change
 
 1. Update `src/config/status.ts` (the list behind the Status page) and `lastUpdated` in `src/config/app.ts`.
 2. Update the copy on the page that describes the changed behaviour.
-3. Retake the screenshots in `public/screenshots/` if a screen changed. They are captured from the app's web build at 375x812 with demo data.
+3. Retake the screenshots in `public/screenshots/` if a screen changed. They are captured from the app's web build at 375x812 with demo data. The four files there now are from November 2026 and still show the old green CLOAK design; the captions and alt texts in `src/config/app.ts` say "earlier build" until they are retaken.
 
 ## 🛠️ Technology Stack
 
@@ -41,7 +41,7 @@ CLOAKWEBSITE/
 ├── src/
 │   ├── pages/                       # Page components (routed screens)
 │   │   ├── LandingPage.tsx          # Home: hero, screenshots, what works today
-│   │   ├── About.tsx                # How it works, for venues and guests
+│   │   ├── About.tsx                # How it works, for a business and its staff
 │   │   ├── Features.tsx             # Technical features and architecture
 │   │   └── Status.tsx               # Project status (renders config/status.ts)
 │   ├── components/
@@ -49,9 +49,9 @@ CLOAKWEBSITE/
 │   │   ├── Footer.tsx               # Footer
 │   │   ├── Layout.tsx               # Main layout wrapper, sets page titles
 │   │   ├── PhoneFrame.tsx           # App screenshot in a phone outline
-│   │   ├── PageHero.tsx             # Green wave header that opens every page
+│   │   ├── PageHero.tsx             # Navy wave header that opens every page
 │   │   ├── Waves.tsx                # Header waves, bottom waves, squiggle
-│   │   ├── CloakUI.tsx              # Hanger mark, icon blobs, chips, ticket card
+│   │   ├── CloakUI.tsx              # TickitMark logo, icon blobs, chips, ticket card
 │   │   └── UI/
 │   │       ├── Button.tsx           # Reusable button
 │   │       ├── Input.tsx            # Form input
@@ -85,7 +85,7 @@ CLOAKWEBSITE/
 │   └── vite-env.d.ts                # Vite type definitions
 ├── public/
 │   ├── screenshots/                 # Real app screens used on the pages
-│   └── favicon.svg                  # CLOAK mark
+│   └── favicon.svg                  # tickit app icon
 ├── .env.example                     # Example environment variables
 ├── .gitignore
 ├── vite.config.ts                   # Vite configuration
@@ -160,7 +160,7 @@ A venue can sign in at `/login` and see its statistics at `/dashboard`:
 slots occupied and free right now, tickets issued and released per day,
 average hold time, a page per service and recent activity.
 
-The dashboard only exists in local development. It talks to the CLOAK
+The dashboard only exists in local development. It talks to the tickit
 backend (CLOAKBE) running on this computer, so the public build that Vercel
 deploys leaves it out, and it stays off unless the page is served from
 `localhost`.
@@ -182,19 +182,20 @@ CLOAKWEBSITE follows a modern, professional design system:
 
 The same palette as the mobile app (`CLOAKMobile/lib/core/colors/app_colors.dart`), defined as named colours in `tailwind.config.js`:
 
-- **Greens**: `leaf` (`#387452`, primary), `forest` (`#244F38`), `fern` (`#5C9A76`), `sage` (`#9CCBAA`), `mint` (`#DDEEDC`)
-- **Cream**: `cream` (`#FBF5E6`, page), `surface` (`#FFFDF8`, cards), `sand` (`#F4EBD6`), `line` (`#E5DAC0`)
-- **Warm accents**: `apricot` (`#EFA35C`), also used for the "In development" markers, and `terracotta` (`#E6835A`)
-- **Text**: `ink` (`#22382C`), `ink-soft` (`#5D6E63`), `on-leaf` (`#FFFBF0`, cream on green)
-- **Status**: `success` (`#3F9B62`), `warning` (`#D9922B`), `danger` (`#C9523D`)
+- **Navy** (primary): `navy` (`#132B40`), `navy-deep` (`#0B1C2B`), `navy-soft` (`#2E4D68`)
+- **Teal** (accent): `teal` (`#3FC1AC`), `teal-light` (`#D6F1EC`), `teal-dark` (`#17695D`). Plain `teal` is for fills, dots and highlights on navy; on cream it has only 2.0:1 contrast, so text and icons there use `teal-dark` or `navy`
+- **Cream**: `cream` (`#F7F3EC`, page and text on navy), `surface` (`#FFFDF9`, cards), `sand` (`#EFE8DB`), `dune` (`#E6DDCB`, footer), `line` (`#DDD3C1`)
+- **Attention**: `amber` (`#E3A23A`) for the "In testing" markers, notes and "almost full", and `terracotta` (`#E6835A`) for errors and "full"
+- **Text**: `ink` (`#10202E`), `ink-soft` (`#4F6070`), `ink-faint` (`#7D8A95`)
+- **Status**: `success` (`#2F8F4E`), `warning` (`#B7770F`), `danger` (`#C9523D`), `info` (`#2F6DA8`)
 
 ### Shapes
 
 The site borrows the app's shapes (`CLOAKMobile/lib/shared/components/cloak_ui.dart`):
 
-- `PageHero` - the green wave header that opens every page
+- `PageHero` - the navy wave header that opens every page
 - `HeaderWaves`, `BottomWaves`, `Squiggle` in `components/Waves.tsx` - the layered waves and the squiggly rule under headings
-- `IconBlob`, `Chip`, `SectionHeading`, `TicketCard`, `HangerMark` in `components/CloakUI.tsx`
+- `IconBlob`, `Chip`, `SectionHeading`, `TicketCard`, `TickitMark`, `TickitLogo` in `components/CloakUI.tsx`
 - `.card`, `.btn-primary`, `.btn-outline`, `.chip`, `.blob` in `src/index.css` - soft cards, pill buttons, pebble shapes
 
 ### Typography
@@ -406,8 +407,8 @@ SEO metadata is managed in `src/config/seo.ts`:
 
 ```typescript
 const SEO = {
-  title: 'CLOAK - Digital Ticketing Platform',
-  description: 'Secure, modern ticketing for events and venues',
+  title: 'tickit | Digital claim tickets',
+  description: 'Digital claim tickets instead of paper slips',
   keywords: ['tickets', 'events', 'QR codes'],
   ogImage: '/og-image.png',
 }
@@ -468,4 +469,4 @@ Check the docs folder or open an issue on GitHub.
 
 ---
 
-**Built with ❤️ for the CLOAK ticketing system**
+**Built with ❤️ for tickit**

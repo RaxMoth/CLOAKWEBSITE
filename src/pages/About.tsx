@@ -1,54 +1,101 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { KeyRound, ScrollText, Ticket, User } from "lucide-react";
+import {
+    KeyRound,
+    Luggage,
+    Scissors,
+    ScrollText,
+    Shirt,
+    Sparkles,
+    User,
+    Wrench,
+} from "lucide-react";
 import PageHero from "../components/PageHero";
 import PhoneFrame from "../components/PhoneFrame";
-import { IconBlob, SectionHeading, TicketCard } from "../components/CloakUI";
+import {
+    Chip,
+    IconBlob,
+    SectionHeading,
+    TicketCard,
+} from "../components/CloakUI";
 import { Squiggle } from "../components/Waves";
 import { APP_SCREENSHOTS } from "../config/app";
 
-const venueSteps = [
+const businessSteps = [
     {
-        title: "Register your venue",
+        title: "Sign in as a business",
         description:
-            "Create a venue account with a name, an email address and a password. From then on you sign in with the email and password.",
+            "The owner signs in with the business's email address and password. Staff sign in with accounts the owner has made for them.",
     },
     {
         title: "Create a service",
         description:
-            "Give the service a name, for example Main Cloakroom, and set its total number of slots. CLOAK creates one numbered slot for each. You can add more services from the dashboard at any time.",
+            "Give the service a name, for example Main Wardrobe, and set its number of slots, or make it unlimited. tickit creates one numbered slot for each. A description, a location, event dates and a price are optional.",
     },
     {
         title: "Issue a ticket",
         description:
-            "Tap the plus button on a service and generate a QR code. The next free slot is claimed and the screen shows the QR code, the slot number and the ticket ID.",
+            "Open a service and issue a ticket. The next free number is taken and the screen shows the QR code, the number and the ticket ID.",
     },
     {
-        title: "Verify the ticket at pickup",
+        title: "Scan the ticket at pickup",
         description:
-            "The ticket's QR code is sent to the server, which checks its signature and that it belongs to your venue, then answers with the slot number and whether the ticket is still active.",
+            "The ticket's QR code is sent to the server, which checks its signature and that it belongs to your business, then answers with the number and whether the ticket is still active.",
     },
     {
-        title: "Release the slot",
+        title: "Release it",
         description:
-            "Releasing an active ticket frees its slot, and the next ticket you issue can use it again. A ticket can only be released once.",
+            "Releasing an active ticket hands the item back and frees its slot, so the next ticket can use it again. A ticket can only be released once. A ticket issued by mistake can be cancelled instead.",
+    },
+];
+
+const places = [
+    {
+        icon: Shirt,
+        title: "Wardrobe",
+        detail: "Coats and bags at a club, a theatre or an event.",
+        today: true,
+    },
+    {
+        icon: Scissors,
+        title: "Tailor",
+        detail: "The pickup slip for a suit or a dress left for alterations.",
+        today: false,
+    },
+    {
+        icon: Sparkles,
+        title: "Dry cleaning",
+        detail: "The receipt for clothes left to be cleaned.",
+        today: false,
+    },
+    {
+        icon: Wrench,
+        title: "Repairs",
+        detail: "Shoes, a watch, a phone or a bike left to be fixed.",
+        today: false,
+    },
+    {
+        icon: Luggage,
+        title: "Luggage",
+        detail: "Suitcases left at a hotel or a station.",
+        today: false,
     },
 ];
 
 const payloadFields = [
     { name: "Ticket ID", detail: "Unique for every ticket" },
     { name: "Service", detail: "Which service the ticket belongs to" },
-    { name: "Venue", detail: "Which venue issued it" },
-    { name: "Slot number", detail: "The slot the ticket occupies" },
+    { name: "Business", detail: "Which business issued it" },
+    { name: "Number", detail: "The slot the ticket occupies" },
     { name: "Issue time", detail: "When the ticket was created" },
     {
         name: "Signature",
-        detail: "HMAC-SHA256 over all of the above, made with the venue's key",
+        detail: "HMAC-SHA256 over all of the above, made with the business's key",
     },
 ];
 
 const Note: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <p className="max-w-3xl rounded-card bg-apricot-light p-5 font-semibold text-apricot-ink">
+    <p className="max-w-3xl rounded-card bg-amber-light p-5 font-semibold text-amber-ink">
         {children}
     </p>
 );
@@ -59,10 +106,10 @@ const About: React.FC = () => {
             <PageHero
                 title={
                     <>
-                        How <span className="text-sage">CLOAK</span> works
+                        How <span className="text-teal">tickit</span> works
                     </>
                 }
-                subtitle="CLOAK is a digital ticketing system for venues that take something in and hand it back: cloakrooms, bag storage, lockers. A service has a fixed number of numbered slots, and a ticket occupies one slot until it is released."
+                subtitle="tickit is a digital claim ticket for any business that takes something in and hands it back. The customer leaves an item, staff issue a ticket, and the ticket is what gets the item back. No paper slip is involved."
             />
 
             {/* Why */}
@@ -89,8 +136,8 @@ const About: React.FC = () => {
                             The signed ticket
                         </h2>
                         <p className="text-lg leading-relaxed text-ink-soft">
-                            CLOAK replaces the slip with a QR code that the
-                            venue's server has signed. The server can check
+                            tickit replaces the slip with a QR code that the
+                            server has signed. The server can check
                             that it issued the ticket and that nothing in it
                             was changed, instead of trusting a number.
                         </p>
@@ -98,17 +145,48 @@ const About: React.FC = () => {
                 </div>
             </section>
 
-            {/* For venues */}
+            {/* Where it fits */}
             <section className="mx-auto max-w-7xl px-6 py-12 sm:px-12 sm:py-14 lg:px-20">
-                <SectionHeading title="For venues" className="mb-10" />
+                <SectionHeading
+                    title="Wherever a slip is handed out"
+                    intro="The current test build handles the wardrobe. The other kinds of service are being built now: they add a note, a due date, a ready-for-pickup state and a price to the ticket."
+                    className="mb-10"
+                />
+                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+                    {places.map((place) => (
+                        <li key={place.title} className="card p-5">
+                            <IconBlob
+                                icon={place.icon}
+                                tone={place.today ? "teal" : "sand"}
+                                size="sm"
+                                className="mb-4"
+                            />
+                            <h3 className="mb-1 text-lg">{place.title}</h3>
+                            <p className="mb-3 text-ink-soft">
+                                {place.detail}
+                            </p>
+                            <Chip tone={place.today ? "teal" : "amber"}>
+                                {place.today ? "Works today" : "Coming"}
+                            </Chip>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            {/* For a business */}
+            <section className="mx-auto max-w-7xl px-6 py-12 sm:px-12 sm:py-14 lg:px-20">
+                <SectionHeading
+                    title="For a business and its staff"
+                    className="mb-10"
+                />
                 <div className="grid items-start gap-12 lg:grid-cols-3">
                     <ol className="space-y-5 lg:col-span-2">
-                        {venueSteps.map((step, index) => (
+                        {businessSteps.map((step, index) => (
                             <li
                                 key={step.title}
                                 className="card flex gap-5 p-5 sm:p-6"
                             >
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-leaf font-display text-xl font-semibold text-on-leaf">
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy font-display text-xl font-semibold text-cream">
                                     {index + 1}
                                 </div>
                                 <div>
@@ -129,9 +207,10 @@ const About: React.FC = () => {
                 </div>
                 <div className="mt-8">
                     <Note>
-                        Steps 4 and 5 work in the backend today. The app's
-                        camera scanner that drives them has not been tested
-                        end to end on a phone yet. See the{" "}
+                        The screens beside the steps are from an earlier
+                        build, before the app was renamed tickit and changed
+                        from green to navy and teal. What works today is on
+                        the{" "}
                         <Link
                             to="/status"
                             className="font-extrabold underline decoration-2 underline-offset-4"
@@ -143,43 +222,31 @@ const About: React.FC = () => {
                 </div>
             </section>
 
-            {/* For guests */}
+            {/* For customers */}
             <section className="mx-auto max-w-7xl px-6 py-12 sm:px-12 sm:py-14 lg:px-20">
-                <SectionHeading title="For guests" className="mb-10" />
+                <SectionHeading title="For customers" className="mb-10" />
                 <div className="grid items-start gap-12 lg:grid-cols-3">
                     <div className="space-y-5 lg:col-span-2">
                         <div className="card flex gap-5 p-6 sm:p-8">
-                            <IconBlob icon={User} tone="apricot" />
+                            <IconBlob icon={User} tone="sand" />
                             <div>
                                 <h3 className="mb-2 text-xl sm:text-2xl">
-                                    Sign in with an emailed code
+                                    Not open yet
                                 </h3>
                                 <p className="text-lg leading-relaxed text-ink-soft">
-                                    Guests do not set a password. They enter
-                                    their email address, receive a 6-digit code
-                                    and type it in. The first sign-in creates
-                                    their account.
-                                </p>
-                            </div>
-                        </div>
-                        <div className="card flex gap-5 p-6 sm:p-8">
-                            <IconBlob icon={Ticket} />
-                            <div>
-                                <h3 className="mb-2 text-xl sm:text-2xl">
-                                    See your tickets
-                                </h3>
-                                <p className="text-lg leading-relaxed text-ink-soft">
-                                    The home screen lists the guest's tickets
-                                    with their slot number, issue time and
-                                    whether they are active or released.
+                                    The plan is that a customer signs in with
+                                    a code sent by email, without a password,
+                                    and sees their own tickets. The accounts
+                                    exist in the code, but no mail service is
+                                    set up, so customers cannot sign in and
+                                    cannot receive tickets yet.
                                 </p>
                             </div>
                         </div>
                         <Note>
-                            Guests cannot yet pick a venue and check
-                            themselves in from the app. The backend supports
-                            it, but the app's service list for guests still
-                            shows sample entries.
+                            Today tickit is used by the business and its
+                            staff only. The screen beside this note is the
+                            customer's ticket list from an earlier build.
                         </Note>
                     </div>
                     <PhoneFrame {...APP_SCREENSHOTS.guestTickets} />
@@ -190,7 +257,7 @@ const About: React.FC = () => {
             <section className="mx-auto max-w-7xl px-6 py-12 sm:px-12 sm:py-14 lg:px-20">
                 <SectionHeading
                     title="What is inside a ticket"
-                    intro="The QR code is not just a number. Next to a format version it holds these fields, and the last one is why an edited or invented ticket fails: each venue has its own secret key, the key never leaves the server, and changing any field breaks the signature."
+                    intro="The QR code is not just a number. Next to a format version it holds these fields, and the last one is why an edited or invented ticket fails: each business has its own secret key, the key never leaves the server, and changing any field breaks the signature."
                     className="mb-10"
                 />
                 <TicketCard className="max-w-3xl">
@@ -199,11 +266,11 @@ const About: React.FC = () => {
                             <div key={field.name}>
                                 {index > 0 && (
                                     <div className="my-3 overflow-hidden">
-                                        <Squiggle width={720} color="#E5DAC0" />
+                                        <Squiggle width={720} color="#DDD3C1" />
                                     </div>
                                 )}
                                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
-                                    <dt className="w-36 shrink-0 font-display text-lg font-semibold text-leaf">
+                                    <dt className="w-36 shrink-0 font-display text-lg font-semibold text-navy">
                                         {field.name}
                                     </dt>
                                     <dd className="text-ink-soft">

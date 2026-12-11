@@ -13,8 +13,8 @@ interface PageHeroProps {
 }
 
 /**
- * The green wave header that opens every page, like the app's WaveHeader:
- * a forest-to-leaf gradient with two soft bubbles and a layered wave edge.
+ * The navy wave header that opens every page, like the app's WaveHeader:
+ * a deep-navy-to-navy gradient with two soft bubbles and a layered wave edge.
  * It continues the site header's gradient, so the two read as one block.
  */
 const PageHero: React.FC<PageHeroProps> = ({
@@ -26,8 +26,8 @@ const PageHero: React.FC<PageHeroProps> = ({
 }) => {
     return (
         <div>
-            <section className="relative overflow-hidden bg-gradient-to-r from-forest to-leaf text-on-leaf">
-                {/* Two soft bubbles so the green is not a flat block */}
+            <section className="relative overflow-hidden bg-gradient-to-r from-navy-deep to-navy text-cream">
+                {/* Two soft bubbles so the navy is not a flat block */}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-white/[0.07]"
@@ -46,11 +46,11 @@ const PageHero: React.FC<PageHeroProps> = ({
                 >
                     <div className={aside ? "" : "max-w-3xl"}>
                         {eyebrow && <div className="mb-6">{eyebrow}</div>}
-                        <h1 className="text-4xl text-on-leaf sm:text-6xl">
+                        <h1 className="text-4xl text-cream sm:text-6xl">
                             {title}
                         </h1>
                         {subtitle && (
-                            <p className="mt-6 text-lg font-semibold leading-relaxed text-on-leaf/95 sm:text-xl">
+                            <p className="mt-6 text-lg font-semibold leading-relaxed text-cream/95 sm:text-xl">
                                 {subtitle}
                             </p>
                         )}

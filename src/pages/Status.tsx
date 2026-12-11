@@ -10,12 +10,12 @@ const groupStyle: Record<
     StatusGroup["id"],
     {
         icon: typeof Check;
-        tone: "mint" | "apricot" | "sand";
+        tone: "teal" | "amber" | "sand";
         number: string;
     }
 > = {
-    working: { icon: Check, tone: "mint", number: "text-leaf" },
-    partial: { icon: CircleDashed, tone: "apricot", number: "text-apricot-dark" },
+    working: { icon: Check, tone: "teal", number: "text-teal-dark" },
+    partial: { icon: CircleDashed, tone: "amber", number: "text-amber-dark" },
     missing: { icon: Minus, tone: "sand", number: "text-ink-soft" },
 };
 
@@ -25,12 +25,12 @@ const Status: React.FC = () => {
             <PageHero
                 title={
                     <>
-                        Project <span className="text-sage">status</span>
+                        Project <span className="text-teal">status</span>
                     </>
                 }
-                subtitle="CLOAK is in development and has not been released. This page lists what works in the current build, what is half done and what does not exist yet."
+                subtitle="tickit is being tested by staff and has not been released. This page lists what works in the current test build, what is being built and what does not exist yet."
             >
-                <p className="font-semibold text-on-leaf/95">
+                <p className="font-semibold text-cream/95">
                     Last updated {APP_CONFIG.lastUpdated}.
                 </p>
             </PageHero>
@@ -105,13 +105,13 @@ const Status: React.FC = () => {
 
             {/* Next */}
             <section className="mx-auto max-w-7xl px-6 py-12 sm:px-12 sm:py-16 lg:px-20">
-                <div className="rounded-panel bg-mint p-8 text-center sm:p-12">
-                    <h2 className="mb-4 text-3xl text-forest sm:text-4xl">
+                <div className="rounded-panel bg-teal-light p-8 text-center sm:p-12">
+                    <h2 className="mb-4 text-3xl text-navy sm:text-4xl">
                         Want the details?
                     </h2>
                     <p className="mx-auto mb-8 max-w-2xl text-lg text-ink">
-                        The walkthrough shows each step with real screens, and
-                        the features page explains how tickets are signed and
+                        The walkthrough goes through each step, and the
+                        features page explains how tickets are signed and
                         slots are locked.
                     </p>
                     <div className="flex flex-col justify-center gap-4 sm:flex-row">

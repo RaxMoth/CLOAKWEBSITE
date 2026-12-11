@@ -6,8 +6,8 @@ interface PhoneFrameProps {
     caption?: string;
     /** Load immediately instead of lazily (use for the image in the hero). */
     eager?: boolean;
-    /** Caption colour for use on the green header. */
-    onLeaf?: boolean;
+    /** Caption colour for use on the navy header. */
+    onNavy?: boolean;
     className?: string;
 }
 
@@ -21,7 +21,7 @@ const PhoneFrame: React.FC<PhoneFrameProps> = ({
     alt,
     caption,
     eager = false,
-    onLeaf = false,
+    onNavy = false,
     className = "",
 }) => {
     return (
@@ -39,7 +39,7 @@ const PhoneFrame: React.FC<PhoneFrameProps> = ({
             {caption && (
                 <figcaption
                     className={`mt-4 text-center text-sm font-semibold ${
-                        onLeaf ? "text-on-leaf/95" : "text-ink-soft"
+                        onNavy ? "text-cream/95" : "text-ink-soft"
                     }`}
                 >
                     {caption}

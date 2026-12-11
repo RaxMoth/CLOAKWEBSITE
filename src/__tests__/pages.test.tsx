@@ -11,7 +11,7 @@ const renderAt = (path: string) => {
     return render(<App />);
 };
 
-describe("CLOAK website pages", () => {
+describe("tickit website pages", () => {
     beforeEach(() => {
         // jsdom has no scrolling; the layout scrolls to the top on navigation.
         window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
@@ -30,7 +30,7 @@ describe("CLOAK website pages", () => {
     });
 
     it.each([
-        ["/about", /how\s+cloak\s+works/i],
+        ["/about", /how\s+tickit\s+works/i],
         ["/features", /under the\s+hood/i],
         ["/status", /project\s+status/i],
     ])("renders %s", (path, heading) => {
@@ -53,6 +53,18 @@ describe("CLOAK website pages", () => {
                 ).toBeInTheDocument();
             }
         }
+    });
+
+    it("shows the tickit name and mark in the header and footer", () => {
+        renderAt("/");
+        const home = screen.getByRole("link", { name: "tickit home" });
+        expect(home).toHaveTextContent("tickit");
+        expect(home.querySelector("svg circle[r='74']")).not.toBeNull();
+        expect(
+            within(screen.getByRole("contentinfo")).getAllByText(/tickit/)
+                .length,
+        ).toBeGreaterThan(0);
+        expect(document.body.textContent).not.toMatch(/cloak/i);
     });
 
     it("sends the old pricing URL to the status page", () => {

@@ -40,8 +40,8 @@ const levelOf = (occupied: number, total: number): MeterLevel => {
 
 // The fill carries the state; the track is a lighter step of the same hue.
 const levelStyles: Record<MeterLevel, { fill: string; track: string }> = {
-    normal: { fill: "bg-leaf", track: "bg-mint" },
-    "almost-full": { fill: "bg-apricot-dark", track: "bg-apricot-light" },
+    normal: { fill: "bg-teal-dark", track: "bg-teal-light" },
+    "almost-full": { fill: "bg-amber-dark", track: "bg-amber-light" },
     full: { fill: "bg-danger", track: "bg-terracotta-light" },
 };
 
@@ -106,7 +106,7 @@ export const OccupancyMeter: React.FC<{
                     </span>
                 )}
                 {level === "almost-full" && (
-                    <span className="inline-flex items-center gap-1 font-extrabold text-apricot-ink">
+                    <span className="inline-flex items-center gap-1 font-extrabold text-amber-ink">
                         <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                         Almost full
                     </span>

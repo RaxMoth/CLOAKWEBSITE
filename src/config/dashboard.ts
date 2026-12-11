@@ -1,7 +1,7 @@
 /**
  * Whether the venue dashboard is part of this build.
  *
- * The dashboard talks to a CLOAK backend on the developer's own computer,
+ * The dashboard talks to a tickit backend on the developer's own computer,
  * so it exists only in local development: `npm run dashboard` sets
  * VITE_DASHBOARD=local through `.env.dashboard`. The public build never
  * sets it, and because Vite replaces `import.meta.env.VITE_DASHBOARD` with

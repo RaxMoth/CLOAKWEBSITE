@@ -1,7 +1,7 @@
 /**
  * Project status
  *
- * The single list of what CLOAK can and cannot do right now. The Status page
+ * The single list of what tickit can and cannot do right now. The Status page
  * renders it and the landing page links to it. Keep it in step with
  * CLOAKMobile and CLOAKBE: an item moves to `working` only once it has been
  * seen working end to end.
@@ -23,66 +23,70 @@ export const STATUS_GROUPS: StatusGroup[] = [
     {
         id: "working",
         title: "Works today",
-        summary: "Built and working in the current build.",
+        summary: "Built and working in the current test build.",
         items: [
             {
-                title: "Venue sign-up and sign-in",
-                detail: "A venue registers with a name, email and password and signs in again later.",
+                title: "Business sign-in",
+                detail: "A business signs in with its email address and password. Reopening the app brings it back to its services.",
             },
             {
-                title: "Services with numbered slots",
-                detail: "Create a service such as a cloakroom and set how many slots it has. The slots are created with it.",
+                title: "Services with slots, or unlimited",
+                detail: "Create a service such as a wardrobe and give it a fixed number of numbered slots, or make it unlimited so it never runs full.",
             },
             {
-                title: "Service dashboard",
-                detail: "The venue sees its services and can add more at any time.",
+                title: "Service details",
+                detail: "A service can carry a description, a location, the dates of an event and a price. The price is information only: tickit takes no payments.",
             },
             {
                 title: "Issuing QR tickets",
-                detail: "One tap claims the next free slot and shows a signed QR code with the slot number.",
+                detail: "One tap issues a ticket with the next free number and shows a signed QR code.",
             },
             {
-                title: "Verifying and releasing tickets",
-                detail: "The backend checks a ticket's signature and owner, reports its slot, and frees the slot on release. Freed slots are handed out again.",
+                title: "Scanning and releasing tickets",
+                detail: "Staff scan the QR code. The server checks the signature and the owner, shows the ticket, and releasing it hands the item back and frees the slot.",
             },
             {
-                title: "Guest sign-in and ticket list",
-                detail: "A guest signs in with a 6-digit code sent to their email address and sees their tickets as active or released.",
+                title: "Cancelling tickets and tidying the history",
+                detail: "An active ticket can be cancelled, which frees its slot. A ticket that is no longer active can be removed from the history.",
             },
             {
-                title: "Staying signed in",
-                detail: "Reopening the app brings venues back to their dashboard and guests back to their tickets.",
+                title: "Staff accounts with their own rights",
+                detail: "The owner adds staff accounts and decides per person who may see the analytics and who may cancel or remove tickets.",
+            },
+            {
+                title: "Who issued and who released",
+                detail: "Every ticket records which staff member issued it and which one released it.",
+            },
+            {
+                title: "Analytics",
+                detail: "How full the services are and how many tickets were issued and released.",
+            },
+            {
+                title: "Restoring deleted services",
+                detail: "A deleted service is archived, not lost. The owner can put it back in use.",
             },
             {
                 title: "Running on iPhone",
-                detail: "The app has been installed and run on a real iPhone.",
+                detail: "The app is on its third TestFlight build and is being tested by staff only.",
             },
         ],
     },
     {
         id: "partial",
-        title: "Built, not finished",
-        summary: "Part of it exists, but it is not complete or not yet proven.",
+        title: "Being built",
+        summary: "In progress right now, or built in part and not usable yet.",
         items: [
             {
-                title: "Camera scanner",
-                detail: "The scanner screen sends a scanned code to the backend and offers to release the slot. It has not been tested end to end on a phone yet.",
+                title: "Kinds of service",
+                detail: "Coming: services for a tailor, dry cleaning, repairs and luggage next to the wardrobe. Today every service works the same way.",
             },
             {
-                title: "Emailing guest sign-in codes",
-                detail: "Sending the code needs a mail server, and none is set up yet. Until then the code only appears in the backend's log on the development machine.",
+                title: "Tickets with a note, due date and price",
+                detail: "Coming: a note on the ticket, a date the item is due, a \"ready for pickup\" state and a price per ticket.",
             },
             {
-                title: "Guest self check-in",
-                detail: "The backend lets a guest check in to a service. In the app, the guest's list of services still shows sample entries.",
-            },
-            {
-                title: "Occupancy numbers",
-                detail: "The backend reports free and occupied slots per service. The dashboard shows total slots only and the Analytics screen is a placeholder.",
-            },
-            {
-                title: "Service descriptions",
-                detail: "The app asks for a description when you create a service, but it is not stored.",
+                title: "Customer accounts",
+                detail: "Customer accounts exist in the code, with sign-in by a code sent by email. No mail service is set up yet, so customers cannot sign in.",
             },
             {
                 title: "Android",
@@ -97,23 +101,23 @@ export const STATUS_GROUPS: StatusGroup[] = [
         items: [
             {
                 title: "Public release",
-                detail: "CLOAK is not in the App Store or on Google Play.",
+                detail: "tickit is not in the App Store or on Google Play. The test build goes to staff only.",
             },
             {
-                title: "Hosted service",
-                detail: "There is no hosted backend. It currently runs in a local development setup only.",
+                title: "Tickets on the customer's phone",
+                detail: "A ticket cannot be sent to a customer's phone yet, and customers have no ticket list to open.",
             },
             {
                 title: "Pricing and plans",
-                detail: "There are no prices, plans or trials. CLOAK is not sold as a service yet.",
+                detail: "There are no prices, plans or trials. tickit is not sold as a service yet.",
             },
             {
-                title: "Analytics and reporting",
-                detail: "No dashboards, exports or reports beyond the per-service slot counts in the backend.",
+                title: "Payments",
+                detail: "tickit does not take payments. A price on a service is shown as information only.",
             },
             {
                 title: "Offline use",
-                detail: "Issuing and scanning tickets both need a connection to the backend.",
+                detail: "Issuing and scanning tickets both need a connection to the server.",
             },
         ],
     },

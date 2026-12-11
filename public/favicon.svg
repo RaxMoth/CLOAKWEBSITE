@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CLOAK">
-  <circle cx="32" cy="32" r="29" fill="#FBF5E6" stroke="#9CCBAA" stroke-width="4"/>
-  <g transform="translate(13 13) scale(1.58)" fill="none" stroke="#387452" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 9.4V8.6a2.3 2.3 0 1 0-2.3-2.3"/>
-    <path d="M12 9.4 3.7 15.5a1.25 1.25 0 0 0 .74 2.25h15.12a1.25 1.25 0 0 0 .74-2.25L12 9.4Z"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="tickit">
+  <!-- tickit app icon: a cream ticket stub on a navy rounded square, the teal dot in its notch. -->
+  <defs>
+    <mask id="stub">
+      <rect x="182" y="312" width="600" height="400" rx="96" fill="#fff"/>
+      <circle cx="782" cy="512" r="112" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="#132B40"/>
+  <rect x="182" y="312" width="600" height="400" fill="#F7F3EC" mask="url(#stub)"/>
+  <circle cx="782" cy="512" r="74" fill="#3FC1AC"/>
 </svg>

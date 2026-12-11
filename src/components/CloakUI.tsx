@@ -1,55 +1,85 @@
-import React from "react";
+import React, { useId } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Squiggle } from "./Waves";
 
 /**
- * Small building blocks of the CLOAK look, matching the mobile app's
- * `cloak_ui.dart`: the hanger mark, icon pebbles, chips, section headings
- * with a squiggle, and the scalloped ticket card.
+ * Small building blocks of the tickit look, matching the mobile app's
+ * shared widgets: the ticket-stub mark, icon pebbles, chips, section
+ * headings with a squiggle, and the scalloped ticket card.
  */
 
-type Tone = "mint" | "apricot" | "terracotta" | "sand";
+type Tone = "teal" | "navy" | "amber" | "terracotta" | "sand";
 
 const toneStyles: Record<Tone, { surface: string; ink: string }> = {
-    mint: { surface: "bg-mint", ink: "text-forest" },
-    apricot: { surface: "bg-apricot-light", ink: "text-apricot-ink" },
+    teal: { surface: "bg-teal-light", ink: "text-teal-dark" },
+    navy: { surface: "bg-navy", ink: "text-teal" },
+    amber: { surface: "bg-amber-light", ink: "text-amber-ink" },
     terracotta: { surface: "bg-terracotta-light", ink: "text-terracotta-ink" },
     sand: { surface: "bg-sand", ink: "text-ink-soft" },
 };
 
-/** The coat hanger from the app's welcome screen. */
-export const HangerIcon: React.FC<{ className?: string }> = ({
-    className = "",
-}) => (
-    <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className={className}
-    >
-        <path d="M12 9.4V8.6a2.3 2.3 0 1 0-2.3-2.3" />
-        <path d="M12 9.4 3.7 15.5a1.25 1.25 0 0 0 .74 2.25h15.12a1.25 1.25 0 0 0 .74-2.25L12 9.4Z" />
-    </svg>
-);
+const STUB = { light: "#132B40", navy: "#F7F3EC" };
 
-/** The logo: the hanger on a cream disc with a sage ring. */
-export const HangerMark: React.FC<{ size?: number; className?: string }> = ({
-    size = 40,
-    className = "",
-}) => (
+/**
+ * The logo mark: a rounded ticket stub with a round notch on its right
+ * edge and a teal dot sitting in the notch. Same geometry as the app's
+ * `assets/brand/tickit-mark.svg` (1024 design space).
+ *
+ * `on` names the background it sits on: the stub is navy on light
+ * backgrounds and cream on navy. The dot is always teal.
+ */
+export const TickitMark: React.FC<{
+    on?: "light" | "navy";
+    /** Rendered height in pixels; the width follows the 740:464 box. */
+    size?: number;
+    /** Give a title when the mark stands alone; beside the wordmark it is decoration. */
+    title?: string;
+    className?: string;
+}> = ({ on = "light", size = 32, title, className = "" }) => {
+    // Header and footer both draw the mark, so the mask needs its own id.
+    const maskId = `tickit-stub-${useId().replace(/:/g, "")}`;
+    return (
+        <svg
+            viewBox="150 280 740 464"
+            width={Math.round((size * 740) / 464)}
+            height={size}
+            role={title ? "img" : undefined}
+            aria-label={title}
+            aria-hidden={title ? undefined : true}
+            className={`shrink-0 ${className}`}
+        >
+            <defs>
+                <mask id={maskId}>
+                    <rect x="182" y="312" width="600" height="400" rx="96" fill="#fff" />
+                    <circle cx="782" cy="512" r="112" fill="#000" />
+                </mask>
+            </defs>
+            <rect
+                x="182"
+                y="312"
+                width="600"
+                height="400"
+                fill={STUB[on]}
+                mask={`url(#${maskId})`}
+            />
+            <circle cx="782" cy="512" r="74" fill="#3FC1AC" />
+        </svg>
+    );
+};
+
+/** The logo: the mark with the lowercase wordmark beside it. */
+export const TickitLogo: React.FC<{
+    on?: "light" | "navy";
+    size?: number;
+    className?: string;
+}> = ({ on = "light", size = 30, className = "" }) => (
     <span
-        className={`inline-flex shrink-0 items-center justify-center rounded-full bg-cream text-leaf ${className}`}
-        style={{
-            width: size,
-            height: size,
-            boxShadow: `0 0 0 ${Math.max(2, Math.round(size / 16))}px #9CCBAA`,
-        }}
+        className={`inline-flex items-center gap-2.5 font-display text-2xl font-semibold lowercase tracking-tight ${
+            on === "navy" ? "text-cream" : "text-navy"
+        } ${className}`}
     >
-        <HangerIcon className="h-[58%] w-[58%]" />
+        <TickitMark on={on} size={size} />
+        tickit
     </span>
 );
 
@@ -59,7 +89,7 @@ export const IconBlob: React.FC<{
     tone?: Tone;
     size?: "sm" | "md" | "lg";
     className?: string;
-}> = ({ icon: Icon, tone = "mint", size = "md", className = "" }) => {
+}> = ({ icon: Icon, tone = "teal", size = "md", className = "" }) => {
     const box = { sm: "h-11 w-11", md: "h-14 w-14", lg: "h-20 w-20" }[size];
     const glyph = { sm: "h-5 w-5", md: "h-7 w-7", lg: "h-10 w-10" }[size];
     const style = toneStyles[tone];
@@ -77,7 +107,7 @@ export const Chip: React.FC<{
     tone?: Tone;
     children: React.ReactNode;
     className?: string;
-}> = ({ tone = "mint", children, className = "" }) => {
+}> = ({ tone = "teal", children, className = "" }) => {
     const style = toneStyles[tone];
     return (
         <span className={`chip ${style.surface} ${style.ink} ${className}`}>
@@ -124,7 +154,7 @@ export const TicketCard: React.FC<{
 }> = ({ children, className = "" }) => (
     <div
         className={className}
-        style={{ filter: "drop-shadow(0 8px 14px rgba(74, 59, 20, 0.16))" }}
+        style={{ filter: "drop-shadow(0 8px 14px rgba(19, 43, 64, 0.14))" }}
     >
         <div className="rounded-t-[26px] bg-surface px-6 pb-5 pt-6 sm:px-8 sm:pt-8">
             {children}
@@ -134,7 +164,7 @@ export const TicketCard: React.FC<{
             className="h-[9px]"
             style={{
                 backgroundImage:
-                    "radial-gradient(ellipse 12px 9px at 12px 0, #FFFDF8 98%, transparent 100%)",
+                    "radial-gradient(ellipse 12px 9px at 12px 0, #FFFDF9 98%, transparent 100%)",
                 backgroundSize: "24px 9px",
                 backgroundRepeat: "repeat-x",
             }}

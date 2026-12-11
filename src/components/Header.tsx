@@ -3,20 +3,20 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { APP_CONFIG } from "../config/app";
 import { DASHBOARD_PATHS, isDashboardAvailable } from "../config/dashboard";
-import { HangerMark } from "./CloakUI";
+import { TickitLogo } from "./CloakUI";
 
-// The selected link sits in a mint pill, like the tabs of the app's
+// The selected link sits in a pale teal pill, like the tabs of the app's
 // bottom navigation.
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-4 py-2 font-extrabold transition focus-visible:outline-on-leaf ${
+    `rounded-full px-4 py-2 font-extrabold transition focus-visible:outline-cream ${
         isActive
-            ? "bg-mint text-forest"
-            : "text-on-leaf/90 hover:bg-white/15 hover:text-on-leaf"
+            ? "bg-teal-light text-navy-deep"
+            : "text-cream/90 hover:bg-white/15 hover:text-cream"
     }`;
 
 const StageMarker: React.FC = () => (
     <>
-        <span className="h-2 w-2 rounded-full bg-apricot"></span>
+        <span className="h-2 w-2 rounded-full bg-amber-dark"></span>
         {APP_CONFIG.stage}
     </>
 );
@@ -33,16 +33,16 @@ const Header: React.FC = () => {
         : APP_CONFIG.navigation;
 
     return (
-        <header className="sticky top-0 z-50 bg-gradient-to-r from-forest to-leaf text-on-leaf">
+        <header className="sticky top-0 z-50 bg-gradient-to-r from-navy-deep to-navy text-cream">
             <div className="mx-auto max-w-7xl px-6 py-3 sm:px-12 lg:px-20">
                 <div className="flex items-center justify-between">
                     {/* Logo */}
                     <Link
                         to="/"
-                        className="flex items-center gap-3 font-display text-2xl font-semibold text-on-leaf transition hover:opacity-90 focus-visible:outline-on-leaf"
+                        aria-label={`${APP_CONFIG.name} home`}
+                        className="flex items-center transition hover:opacity-90 focus-visible:outline-cream"
                     >
-                        <HangerMark size={38} />
-                        {APP_CONFIG.name}
+                        <TickitLogo on="navy" />
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -62,7 +62,7 @@ const Header: React.FC = () => {
                         ))}
                         <Link
                             to="/status"
-                            className="chip ml-3 bg-apricot-light text-apricot-ink transition hover:bg-apricot focus-visible:outline-on-leaf"
+                            className="chip ml-3 bg-amber-light text-amber-ink transition hover:bg-cream focus-visible:outline-cream"
                         >
                             <StageMarker />
                         </Link>
@@ -73,7 +73,7 @@ const Header: React.FC = () => {
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                         aria-expanded={mobileMenuOpen}
-                        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25 focus-visible:outline-on-leaf md:hidden"
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25 focus-visible:outline-cream md:hidden"
                     >
                         {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
                     </button>
@@ -96,7 +96,7 @@ const Header: React.FC = () => {
                                 {item.label}
                             </NavLink>
                         ))}
-                        <p className="chip ml-1 mt-1 bg-apricot-light text-apricot-ink">
+                        <p className="chip ml-1 mt-1 bg-amber-light text-amber-ink">
                             <StageMarker />
                         </p>
                     </nav>

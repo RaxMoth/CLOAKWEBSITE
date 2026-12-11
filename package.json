@@ -2,7 +2,7 @@
     "name": "cloak-website",
     "private": true,
     "version": "1.0.0",
-    "description": "Public website for CLOAK, a slot-based QR ticketing system for venues",
+    "description": "Public website for tickit, digital claim tickets that replace paper slips",
     "type": "module",
     "scripts": {
         "dev": "vite",

@@ -1,35 +1,36 @@
 /**
  * App Configuration
- * Central facts about CLOAK that several pages share.
+ * Central facts about tickit that several pages share.
  *
  * Everything here describes the product as it is built today. When the app
  * or backend changes, update this file and `src/config/status.ts` first.
  */
 
 export const APP_CONFIG = {
-    name: "CLOAK",
-    tagline: "Digital Ticketing System",
+    // The wordmark is always lowercase, also at the start of a sentence.
+    name: "tickit",
+    tagline: "Digital claim tickets",
     description:
-        "Slot-based QR ticketing for venues. Every coat, bag or locker gets a numbered slot and a signed QR ticket.",
+        "Digital claim tickets instead of paper slips. Whatever a customer hands over, a coat, a suit, a bag or a repair, gets a signed QR ticket that staff scan to hand it back.",
 
     // Shown in the header, footer and on the status page.
-    stage: "In development",
-    lastUpdated: "19 November 2026",
+    stage: "In testing",
+    lastUpdated: "11 December 2026",
 
-    // Same palette as the mobile app (CLOAKMobile/lib/core/colors/app_colors.dart).
-    // The Tailwind theme in tailwind.config.js carries the full set.
+    // Same palette as the mobile app. The Tailwind theme in
+    // tailwind.config.js carries the full set.
     colors: {
-        primary: "#387452", // leaf green
-        primaryDark: "#244F38", // forest
-        primaryLight: "#9CCBAA", // sage
-        secondary: "#EFA35C", // apricot
-        accent: "#E6835A", // terracotta
-        background: "#FBF5E6", // cream
-        surface: "#FFFDF8", // warm white
-        success: "#3F9B62",
-        warning: "#D9922B",
+        primary: "#132B40", // navy
+        primaryDark: "#0B1C2B", // deep navy
+        primaryLight: "#2E4D68", // soft navy
+        secondary: "#3FC1AC", // teal
+        accent: "#3FC1AC", // teal
+        background: "#F7F3EC", // cream
+        surface: "#FFFDF9", // warm white
+        success: "#2F8F4E",
+        warning: "#B7770F",
         danger: "#C9523D",
-        info: "#3A8585",
+        info: "#2F6DA8",
     },
 
     // Navigation
@@ -48,26 +49,31 @@ export const APP_CONFIG = {
     },
 };
 
-/** Real screens of the mobile app, captured from the current build with demo data. */
+/**
+ * Screens of the mobile app with demo data. They were captured in November
+ * 2026 from an earlier build, before the app was renamed tickit and changed
+ * from green to navy and teal. Captions and alt texts say so; retake them
+ * from the current build and then drop the "earlier build" wording.
+ */
 export const APP_SCREENSHOTS = {
     welcome: {
         src: "/screenshots/app-welcome.jpg",
-        alt: "CLOAK welcome screen: a coat hanger logo on a green wave header and the choice between Business and Customer",
-        caption: "Choose a role: venue or guest",
+        alt: "Welcome screen of an earlier build in the old green design with a coat hanger logo: the choice between Business and Customer",
+        caption: "Earlier build: choosing business or customer",
     },
     dashboard: {
         src: "/screenshots/app-dashboard.jpg",
-        alt: "Venue dashboard listing the services Bag Storage with 40 slots and Main Cloakroom with 150 slots",
-        caption: "A venue's services and their slots",
+        alt: "Service list of an earlier build in the old green design: Bag Storage with 40 slots and Main Cloakroom with 150 slots",
+        caption: "Earlier build: a business's services and their slots",
     },
     ticketQr: {
         src: "/screenshots/app-ticket-qr.jpg",
-        alt: "A generated ticket for the Main Cloakroom on a ticket-shaped card: a QR code, slot number 4 and the ticket ID",
-        caption: "A signed QR ticket for slot 4",
+        alt: "A generated ticket in an earlier build in the old green design, on a ticket-shaped card: a QR code, slot number 4 and the ticket ID",
+        caption: "Earlier build: a signed QR ticket for slot 4",
     },
     guestTickets: {
         src: "/screenshots/app-guest-tickets.jpg",
-        alt: "A guest's My Tickets screen with one active ticket for slot 5 and one released ticket for slot 4",
-        caption: "A guest's active and released tickets",
+        alt: "A customer's My Tickets screen in an earlier build in the old green design, with one active ticket for slot 5 and one released ticket for slot 4",
+        caption: "Earlier build: a customer's ticket list. Customers cannot sign in yet",
     },
 } as const;

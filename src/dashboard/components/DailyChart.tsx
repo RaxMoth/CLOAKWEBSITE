@@ -5,25 +5,26 @@ import { DayStats } from "../types";
 /**
  * Tickets issued and released per day, as two thin columns per day.
  *
- * The two series colours are a deeper leaf green and a deeper apricot from
- * the CLOAK palette. They were checked together on the card colour with the
- * dataviz palette validator: lightness band, chroma floor, colour-blind
- * separation (ΔE 8.7), normal-vision separation and 3:1 contrast all pass.
- * Do not swap them for the plain brand green: it reads as grey in a chart.
+ * The two series colours are a blue from the navy family and a deeper teal,
+ * next to the tickit palette. They were checked together on the card colour
+ * with the dataviz palette validator: lightness band, chroma floor,
+ * colour-blind separation (ΔE 19.1), normal-vision separation and 3:1
+ * contrast all pass. Do not swap them for the brand navy (too dark, reads
+ * as grey in a chart) or the brand teal (2.2:1 on the card).
  *
  * Every value is reachable without hovering: each day is a keyboard stop
  * with the numbers in its label, and the table view lists them all.
  */
 
 const SERIES = [
-    { key: "issued", label: "Issued", color: "#1F7A4D" },
-    { key: "released", label: "Released", color: "#D07A2E" },
+    { key: "issued", label: "Issued", color: "#1D5FA8" },
+    { key: "released", label: "Released", color: "#17998A" },
 ] as const;
 
-const GRID = "#E5DAC0"; // the palette's warm line colour, one step off the card
-const HIGHLIGHT = "#F4EBD6"; // sand
-const INK = "#22382C";
-const INK_SOFT = "#5D6E63";
+const GRID = "#DDD3C1"; // the palette's warm line colour, one step off the card
+const HIGHLIGHT = "#EFE8DB"; // sand
+const INK = "#10202E";
+const INK_SOFT = "#4F6070";
 
 const HEIGHT = 280;
 const MARGIN = { top: 24, right: 8, bottom: 30, left: 36 };
@@ -149,7 +150,7 @@ const DailyChart: React.FC<DailyChartProps> = ({ days, loading = false }) => {
                     type="button"
                     aria-pressed={showTable}
                     onClick={() => setShowTable((shown) => !shown)}
-                    className="rounded-full border-2 border-line bg-surface px-4 py-2 text-sm font-extrabold text-leaf transition hover:bg-mint"
+                    className="rounded-full border-2 border-line bg-surface px-4 py-2 text-sm font-extrabold text-navy transition hover:bg-teal-light"
                 >
                     {showTable ? "Show as chart" : "Show as table"}
                 </button>
@@ -158,7 +159,7 @@ const DailyChart: React.FC<DailyChartProps> = ({ days, loading = false }) => {
             {showTable ? (
                 <div className="max-h-80 overflow-auto rounded-field border border-line">
                     <table className="w-full text-left text-sm">
-                        <thead className="sticky top-0 bg-sand text-forest">
+                        <thead className="sticky top-0 bg-sand text-navy">
                             <tr>
                                 <th scope="col" className="px-4 py-2 font-extrabold">Day</th>
                                 <th scope="col" className="px-4 py-2 text-right font-extrabold">Issued</th>

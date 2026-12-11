@@ -1,5 +1,5 @@
 /**
- * The dashboard's calls to the CLOAK backend.
+ * The dashboard's calls to the tickit backend.
  *
  * It only reads: a venue signs in and the dashboard fetches its statistics.
  * Nothing here creates, changes or deletes data.

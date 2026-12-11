@@ -1,5 +1,5 @@
 /**
- * Core TypeScript Type Definitions for the CLOAK website
+ * Core TypeScript Type Definitions for the tickit website
  * Comprehensive types for the entire application
  */
 

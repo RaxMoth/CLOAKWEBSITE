@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, LayoutGrid, QrCode, ScanLine, Ticket } from "lucide-react";
+import { ArrowRight, LayoutGrid, QrCode, ScanLine, Users } from "lucide-react";
 import PageHero from "../components/PageHero";
 import PhoneFrame from "../components/PhoneFrame";
 import { Chip, IconBlob, SectionHeading } from "../components/CloakUI";
@@ -9,68 +9,68 @@ import { APP_CONFIG, APP_SCREENSHOTS } from "../config/app";
 const capabilities = [
     {
         icon: LayoutGrid,
-        tone: "mint" as const,
-        title: "Services with numbered slots",
+        tone: "teal" as const,
+        title: "Services with slots, or unlimited",
         description:
-            "Set up a service such as a cloakroom or bag storage and say how many slots it has. CLOAK creates the numbered slots for you.",
+            "Set up a service such as a wardrobe or bag storage and say how many numbered slots it has, or make it unlimited. Add a description, a location, event dates and a price.",
     },
     {
         icon: QrCode,
-        tone: "apricot" as const,
+        tone: "navy" as const,
         title: "One-tap QR tickets",
         description:
-            "Issuing a ticket claims the next free slot and shows a signed QR code together with the slot number.",
+            "Issuing a ticket takes the next free number and shows a signed QR code together with that number.",
     },
     {
         icon: ScanLine,
-        tone: "terracotta" as const,
-        title: "Verify, then release",
+        tone: "sand" as const,
+        title: "Scan, then release",
         description:
-            "The server checks a ticket's signature and tells staff which slot it belongs to. Releasing the ticket frees the slot for the next guest.",
+            "Staff scan the ticket. The server checks its signature and shows the ticket's number and state. Releasing the ticket frees the slot for the next customer. A ticket can also be cancelled.",
     },
     {
-        icon: Ticket,
-        tone: "mint" as const,
-        title: "A ticket list for guests",
+        icon: Users,
+        tone: "teal" as const,
+        title: "Staff accounts and analytics",
         description:
-            "Guests sign in with a 6-digit code sent to their email address and see which of their tickets are active and which were released.",
+            "The owner adds staff and decides who may see the analytics and who may cancel or remove tickets. Every ticket records who issued it and who released it.",
     },
 ];
 
 const glance = [
-    { value: "2 roles", label: "Venue and guest" },
-    { value: "1 slot", label: "Per ticket, reused after release" },
+    { value: "0 paper slips", label: "The ticket is a QR code" },
+    { value: "1 number", label: "Per ticket, reused after release" },
     { value: "HMAC-SHA256", label: "Signature on every QR code" },
-    { value: "iPhone", label: "Where the app runs today" },
+    { value: "iPhone", label: "Where the test build runs today" },
 ];
 
 const steps = [
     {
         title: "Set up a service",
         description:
-            "Register your venue, name a service and choose its number of slots.",
+            "Sign in as a business, name a service and choose its number of slots.",
     },
     {
         title: "Issue a ticket",
         description:
-            "Tap the service. The next free slot is claimed and a QR ticket appears.",
+            "Tap the service. The next free number is taken and a QR ticket appears.",
     },
     {
         title: "Scan and release",
         description:
-            "At pickup the ticket is verified, the slot is shown, and releasing it frees the slot.",
+            "At pickup the ticket is scanned and checked, and releasing it frees the slot.",
     },
 ];
 
 const backend = [
     "Go with the Fiber v2 framework",
     "PostgreSQL 16 through pgx v5",
-    "JWT sign-in with venue and guest roles",
+    "JWT sign-in for owners and their staff",
     "HMAC-SHA256 signed QR payloads",
 ];
 
 const mobile = [
-    "Flutter, one codebase for venues and guests",
+    "Flutter, one codebase for iPhone and Android",
     "flutter_bloc for state, wired up with Riverpod",
     "go_router for navigation by role",
     "mobile_scanner and qr_flutter for QR codes",
@@ -81,33 +81,33 @@ const LandingPage: React.FC = () => {
         <div>
             <PageHero
                 eyebrow={
-                    <Chip tone="apricot">
-                        <span className="h-2 w-2 rounded-full bg-apricot-dark"></span>
-                        {APP_CONFIG.stage} · not publicly released yet
+                    <Chip tone="amber">
+                        <span className="h-2 w-2 rounded-full bg-amber-dark"></span>
+                        {APP_CONFIG.stage} with staff · not publicly released yet
                     </Chip>
                 }
                 title={
                     <>
-                        QR tickets for every{" "}
-                        <span className="text-sage">coat, bag and locker</span>
+                        QR tickets instead of{" "}
+                        <span className="text-teal">paper slips</span>
                     </>
                 }
-                subtitle="CLOAK is a digital ticketing system for venues. Each service has a fixed number of numbered slots. Staff issue a signed QR ticket in one tap, and at pickup the ticket is verified and its slot is free again."
+                subtitle="tickit is a digital claim ticket for anything a customer hands over and comes back for. Staff issue a signed QR ticket in one tap, and at pickup they scan it and hand the item back. Today it runs a wardrobe or a bag storage. Tailors, dry cleaners, repair shops and luggage rooms are coming."
                 aside={
                     <PhoneFrame
                         {...APP_SCREENSHOTS.ticketQr}
-                        caption="A real screen from the app: a ticket for slot 4"
+                        caption="From an earlier build, before the new design: a ticket for slot 4"
                         eager
-                        onLeaf
+                        onNavy
                     />
                 }
             >
                 <div className="flex flex-col gap-4 sm:flex-row">
-                    <Link to="/about" className="btn-on-leaf">
+                    <Link to="/about" className="btn-on-navy">
                         See how it works
                         <ArrowRight className="h-5 w-5" aria-hidden="true" />
                     </Link>
-                    <Link to="/status" className="btn-ghost-on-leaf">
+                    <Link to="/status" className="btn-ghost-on-navy">
                         What works today
                     </Link>
                 </div>
@@ -118,7 +118,7 @@ const LandingPage: React.FC = () => {
                 <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
                     {glance.map((item) => (
                         <div key={item.value} className="card p-5 sm:p-6">
-                            <p className="mb-1 font-display text-xl font-semibold text-leaf sm:text-2xl">
+                            <p className="mb-1 font-display text-xl font-semibold text-navy sm:text-2xl">
                                 {item.value}
                             </p>
                             <p className="text-sm text-ink-soft">
@@ -133,11 +133,11 @@ const LandingPage: React.FC = () => {
             <section className="mx-auto max-w-7xl px-6 py-14 sm:px-12 sm:py-16 lg:px-20">
                 <SectionHeading
                     align="center"
-                    title="What CLOAK does today"
+                    title="What tickit does today"
                     intro={
                         <>
-                            Four things, all in the current build. Anything
-                            not listed here is on the{" "}
+                            Four things, all in the current test build. The
+                            full list is on the{" "}
                             <Link to="/status" className="link">
                                 status page
                             </Link>
@@ -170,8 +170,8 @@ const LandingPage: React.FC = () => {
             <section className="mx-auto max-w-7xl px-6 py-14 sm:px-12 sm:py-16 lg:px-20">
                 <SectionHeading
                     align="center"
-                    title="The app as it is right now"
-                    intro="Unedited screens from the current build, filled with demo data."
+                    title="Screens from an earlier build"
+                    intro="Taken in November 2026 with demo data, before the app was renamed tickit and changed from green to navy and teal. The steps are the same; the look is not. New screens will follow."
                     className="mb-12"
                 />
                 <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4">
@@ -192,7 +192,7 @@ const LandingPage: React.FC = () => {
                 <ol className="grid gap-6 md:grid-cols-3">
                     {steps.map((step, index) => (
                         <li key={step.title} className="card p-6 sm:p-8">
-                            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-leaf font-display text-xl font-semibold text-on-leaf">
+                            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-navy font-display text-xl font-semibold text-cream">
                                 {index + 1}
                             </div>
                             <h3 className="mb-2 text-xl">{step.title}</h3>
@@ -218,11 +218,11 @@ const LandingPage: React.FC = () => {
                 />
                 <div className="grid gap-6 md:grid-cols-2">
                     {[
-                        { title: "Backend", lines: backend, dot: "bg-leaf" },
+                        { title: "Backend", lines: backend, dot: "bg-navy" },
                         {
                             title: "Mobile app",
                             lines: mobile,
-                            dot: "bg-apricot",
+                            dot: "bg-teal",
                         },
                     ].map((group) => (
                         <div key={group.title} className="card p-6 sm:p-8">
@@ -247,14 +247,14 @@ const LandingPage: React.FC = () => {
 
             {/* Status note */}
             <section className="mx-auto max-w-7xl px-6 py-14 sm:px-12 sm:py-16 lg:px-20">
-                <div className="rounded-panel bg-mint p-8 text-center sm:p-12">
-                    <h2 className="mb-4 text-3xl text-forest sm:text-4xl">
-                        CLOAK is still being built
+                <div className="rounded-panel bg-teal-light p-8 text-center sm:p-12">
+                    <h2 className="mb-4 text-3xl text-navy sm:text-4xl">
+                        tickit is still being tested
                     </h2>
                     <p className="mx-auto mb-8 max-w-2xl text-lg text-ink">
-                        There is no public release, hosted service or pricing
-                        yet. The status page lists what works, what is half
-                        done and what is missing.
+                        There is no public release and no pricing yet. The
+                        status page lists what works, what is being built
+                        and what is missing.
                     </p>
                     <Link to="/status" className="btn-primary">
                         See the project status

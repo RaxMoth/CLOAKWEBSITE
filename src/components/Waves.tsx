@@ -2,7 +2,7 @@ import React from "react";
 
 /**
  * The wave shapes of the tickit look, ported from the mobile app
- * (CLOAKMobile/lib/shared/components/cloak_ui.dart): layered sine waves
+ * (tickit-app/lib/shared/components/tickit_ui.dart): layered sine waves
  * under the navy header, soft waves at the bottom of a page, and a
  * squiggly line under section headings.
  *

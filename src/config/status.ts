@@ -3,7 +3,7 @@
  *
  * The single list of what tickit can and cannot do right now. The Status page
  * renders it and the landing page links to it. Keep it in step with
- * CLOAKMobile and CLOAKBE: an item moves to `working` only once it has been
+ * tickit-app and tickit-backend: an item moves to `working` only once it has been
  * seen working end to end.
  */
 

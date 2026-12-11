@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { APP_CONFIG } from "../config/app";
 import { DASHBOARD_PATHS, isDashboardAvailable } from "../config/dashboard";
-import { TickitLogo } from "./CloakUI";
+import { TickitLogo } from "./TickitUI";
 
 // The selected link sits in a pale teal pill, like the tabs of the app's
 // bottom navigation.

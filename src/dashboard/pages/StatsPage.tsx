@@ -2,7 +2,7 @@ import React, { useCallback, useEffect } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, LogOut } from "lucide-react";
 import PageHero from "../../components/PageHero";
-import { SectionHeading } from "../../components/CloakUI";
+import { SectionHeading } from "../../components/TickitUI";
 import { DASHBOARD_PATHS } from "../../config/dashboard";
 import { USING_SAMPLE_STATS } from "../api";
 import DailyChart from "../components/DailyChart";

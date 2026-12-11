@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Check, CircleDashed, Minus } from "lucide-react";
 import PageHero from "../components/PageHero";
-import { Chip, IconBlob, SectionHeading } from "../components/CloakUI";
+import { Chip, IconBlob, SectionHeading } from "../components/TickitUI";
 import { APP_CONFIG } from "../config/app";
 import { STATUS_GROUPS, StatusGroup } from "../config/status";
 

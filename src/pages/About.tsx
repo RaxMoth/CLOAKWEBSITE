@@ -17,7 +17,7 @@ import {
     IconBlob,
     SectionHeading,
     TicketCard,
-} from "../components/CloakUI";
+} from "../components/TickitUI";
 import { Squiggle } from "../components/Waves";
 import { APP_SCREENSHOTS } from "../config/app";
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { APP_CONFIG } from "../config/app";
-import { Chip, TickitLogo } from "./CloakUI";
+import { Chip, TickitLogo } from "./TickitUI";
 import { BottomWaves } from "./Waves";
 
 const Footer: React.FC = () => {

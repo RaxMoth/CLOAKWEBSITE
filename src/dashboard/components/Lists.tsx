@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, PackageCheck, Ticket } from "lucide-react";
-import { IconBlob } from "../../components/CloakUI";
+import { IconBlob } from "../../components/TickitUI";
 import {
     formatClock,
     formatCount,

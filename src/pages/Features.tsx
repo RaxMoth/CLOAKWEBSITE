@@ -13,7 +13,7 @@ import {
     Gauge,
 } from "lucide-react";
 import PageHero from "../components/PageHero";
-import { IconBlob, SectionHeading } from "../components/CloakUI";
+import { IconBlob, SectionHeading } from "../components/TickitUI";
 
 const features = [
     {

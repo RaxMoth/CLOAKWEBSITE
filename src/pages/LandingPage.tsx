@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, LayoutGrid, QrCode, ScanLine, Users } from "lucide-react";
 import PageHero from "../components/PageHero";
 import PhoneFrame from "../components/PhoneFrame";
-import { Chip, IconBlob, SectionHeading } from "../components/CloakUI";
+import { Chip, IconBlob, SectionHeading } from "../components/TickitUI";
 import { APP_CONFIG, APP_SCREENSHOTS } from "../config/app";
 
 const capabilities = [

@@ -1,10 +1,10 @@
-# tickit Website (CLOAKWEBSITE)
+# tickit Website (tickit-website)
 
-The public website for tickit (formerly CLOAK): digital claim tickets that replace paper slips at wardrobes, tailors, dry cleaners, repair shops and luggage rooms. The repositories and the npm package keep their old names. It describes what the mobile app (CLOAKMobile) and backend (CLOAKBE) do today. Built with React, TypeScript, and Vite.
+The public website for tickit (formerly CLOAK): digital claim tickets that replace paper slips at wardrobes, tailors, dry cleaners, repair shops and luggage rooms. It describes what the mobile app (`tickit-app`) and backend (`tickit-backend`) do today. Built with React, TypeScript, and Vite.
 
 ## 🎯 Overview
 
-CLOAKWEBSITE is a static, responsive information site with four pages:
+tickit-website is a static, responsive information site with four pages:
 
 - **Home** (`/`) - What tickit is, app screenshots, and what it does today
 - **How it works** (`/about`) - The flow for a business and its staff, step by step
@@ -37,7 +37,7 @@ The site only states what the current build does. When the app or backend change
 ## 📋 Project Structure
 
 ```
-CLOAKWEBSITE/
+tickit-website/
 ├── src/
 │   ├── pages/                       # Page components (routed screens)
 │   │   ├── LandingPage.tsx          # Home: hero, screenshots, what works today
@@ -51,7 +51,7 @@ CLOAKWEBSITE/
 │   │   ├── PhoneFrame.tsx           # App screenshot in a phone outline
 │   │   ├── PageHero.tsx             # Navy wave header that opens every page
 │   │   ├── Waves.tsx                # Header waves, bottom waves, squiggle
-│   │   ├── CloakUI.tsx              # TickitMark logo, icon blobs, chips, ticket card
+│   │   ├── TickitUI.tsx             # TickitMark logo, icon blobs, chips, ticket card
 │   │   └── UI/
 │   │       ├── Button.tsx           # Reusable button
 │   │       ├── Input.tsx            # Form input
@@ -161,26 +161,26 @@ slots occupied and free right now, tickets issued and released per day,
 average hold time, a page per service and recent activity.
 
 The dashboard only exists in local development. It talks to the tickit
-backend (CLOAKBE) running on this computer, so the public build that Vercel
+backend (`tickit-backend`) running on this computer, so the public build that Vercel
 deploys leaves it out, and it stays off unless the page is served from
 `localhost`.
 
-1. In `CLOAKBE`, load the sample data and start the API:
+1. In `tickit-backend`, load the sample data and start the API:
    `make seed`, then `make dev` (API on http://localhost:8080).
 2. Here, run `npm run dashboard` and open http://localhost:5173/login.
-3. Sign in with the sample venue from the CLOAKBE README
-   (`venue@cloak.test`).
+3. Sign in with the sample venue from the `tickit-backend` README
+   (`venue@tickit.test`).
 
 To point at a backend on another port, override the URL:
 `VITE_API_URL=http://localhost:8081 npm run dashboard`.
 
 ## 🎨 Design System
 
-CLOAKWEBSITE follows a modern, professional design system:
+tickit-website follows a modern, professional design system:
 
 ### Colors
 
-The same palette as the mobile app (`CLOAKMobile/lib/core/colors/app_colors.dart`), defined as named colours in `tailwind.config.js`:
+The same palette as the mobile app (`tickit-app/lib/core/colors/app_colors.dart`), defined as named colours in `tailwind.config.js`:
 
 - **Navy** (primary): `navy` (`#132B40`), `navy-deep` (`#0B1C2B`), `navy-soft` (`#2E4D68`)
 - **Teal** (accent): `teal` (`#3FC1AC`), `teal-light` (`#D6F1EC`), `teal-dark` (`#17695D`). Plain `teal` is for fills, dots and highlights on navy; on cream it has only 2.0:1 contrast, so text and icons there use `teal-dark` or `navy`
@@ -191,11 +191,11 @@ The same palette as the mobile app (`CLOAKMobile/lib/core/colors/app_colors.dart
 
 ### Shapes
 
-The site borrows the app's shapes (`CLOAKMobile/lib/shared/components/cloak_ui.dart`):
+The site borrows the app's shapes (`tickit-app/lib/shared/components/tickit_ui.dart`):
 
 - `PageHero` - the navy wave header that opens every page
 - `HeaderWaves`, `BottomWaves`, `Squiggle` in `components/Waves.tsx` - the layered waves and the squiggly rule under headings
-- `IconBlob`, `Chip`, `SectionHeading`, `TicketCard`, `TickitMark`, `TickitLogo` in `components/CloakUI.tsx`
+- `IconBlob`, `Chip`, `SectionHeading`, `TicketCard`, `TickitMark`, `TickitLogo` in `components/TickitUI.tsx`
 - `.card`, `.btn-primary`, `.btn-outline`, `.chip`, `.blob` in `src/index.css` - soft cards, pill buttons, pebble shapes
 
 ### Typography
@@ -217,7 +217,7 @@ Pre-built reusable components in `src/components/UI/`:
 
 ## 🔗 API Integration
 
-The pages are static and do not call the CLOAKBE API today. A small fetch wrapper exists in `src/services/api.ts` for when they do; it reads the API endpoint from `.env`:
+The pages are static and do not call the `tickit-backend` API today. A small fetch wrapper exists in `src/services/api.ts` for when they do; it reads the API endpoint from `.env`:
 
 ```env
 VITE_API_URL=http://localhost:8080
